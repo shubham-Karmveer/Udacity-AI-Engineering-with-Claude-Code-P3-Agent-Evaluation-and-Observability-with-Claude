@@ -1,0 +1,28 @@
+Environment Record
+==================
+Date recorded: 2026-08-05
+
+Host
+----
+- OS Name:          Microsoft Windows 11 Enterprise
+- OS Version:       10.0.26200 (Build 26200)
+- System Type:      x64-based PC (AMD64)
+- Processor:        1x (HP X70, x64)
+- Hostname:         AP1979573326261
+- Python (python3): Python 3.14.6
+
+Virtual environments
+--------------------
+Each project solution uses a local `.venv` created with the system interpreter:
+
+1. S1 policy pipeline: Build a Validated, Routed Insurance Policy Extraction Pipeline/04-hitl-routing/solution/.venv
+2. S2 mortgage extraction: Build a Resilient Mortgage Document Extraction System/04-validate-mathematical-consistency/solution/.venv
+3. S3 supply chain: Investigate Supply Chain Risk with Multi-Source Synthesis/03-resilient-coordinator/solution/.venv
+
+API access
+----------
+- API key present: yes (set for live runs from the project .env, quotes stripped)
+- Model: claude-haiku-4-5 / claude-sonnet-4-6 via Claude/Vocareum gateway
+- Note: System 3 was run fully offline (recorded fixtures); Systems 1 live extraction
+  required the API key (running with the key set to `"voc-...` with literal quotes fails
+  with APIConnectionError; stripping the surrounding quotes succeeds).
