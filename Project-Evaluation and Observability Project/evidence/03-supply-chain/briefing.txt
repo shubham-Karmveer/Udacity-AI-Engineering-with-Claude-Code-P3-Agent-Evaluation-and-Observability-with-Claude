@@ -1,0 +1,72 @@
+SUPPLY CHAIN RISK BRIEFING — Supplier XYZ Corp
+
+Generated: 2026-12-03  
+Briefing Period: 2026-10-01 to 2026-11-30
+
+==== FINANCIAL STABILITY ====
+
+Revenue Trend:
+- Recorded (Sep 2026): Q3 revenue $45.2M YoY growth +12% (Source: 10-Q filing, 2026-09-30)
+- Recorded (Aug 2026): "Approximately $42M in quarterly revenue, trending up" (Source: supplier_interview.pdf, 2026-08-15)
+
+CONFLICT: Sep data reports $45.2M (+12%); Aug data reports "approximately $42M." 
+Resolution: Dates distinguish; Sep 2026 is more recent. The apparent contradiction resolves 
+when Aug estimate ($42M) is compared to Sep actual ($45.2M) — the Q3 close showed growth 
+outpacing the mid-quarter guidance.
+
+Debt Ratio:
+- Current: 0.32 (Source: D&B report, 2026-11-15, calculation: total_debt / total_assets)
+- Previous: 0.28 (Source: D&B report, 2026-08-15, calculation: total_debt / total_assets)
+
+Trend: Debt ratio increased 0.04 points in 3 months. Status: YELLOW (monitor).
+
+==== PRODUCTION CAPACITY ====
+
+Facility Utilization:
+- Operating plants: 3 (North Carolina, Texas, Vietnam)
+- Recorded (Nov 2026): "Running at 78% utilization" (Source: earnings_call_transcript.txt, 2026-11-10)
+- Recorded (Oct 2026): "78-80% typical operating range" (Source: supplier_interview.pdf, 2026-10-22)
+
+Status: Consistent. No conflict (the Oct range includes the Nov point).
+
+Lead Time:
+- Recorded (Nov 2026): "12-14 week lead time for custom tooling" (Source: order_lead_times.csv, 2026-11-05)
+- Recorded (Oct 2026): "Lead time increased to 14-16 weeks due to supply chain" (Source: supplier_interview.pdf, 2026-10-22)
+
+CONFLICT: Nov shows 12-14 weeks; Oct shows 14-16 weeks. The apparent worsening then improvement 
+suggests Oct bottleneck (Q3 carryover) has cleared by Nov (new Q4 baseline). Both dates are 
+recorded; reader can infer improvement.
+
+==== SOURCING & SUPPLY CHAIN RISKS ====
+
+Critical Material (Semiconductor):
+- Recorded (Sep 2026): "Sourced from Japan (50%), Taiwan (30%), South Korea (20%)" (Source: supplier_interview.pdf, 2026-09-28)
+- Supplier Concentration: HIGH (single-source Japan)
+
+Event: Taiwan geopolitical uncertainty mentioned in earnings call but no sourcing shift recorded 
+as of Sep 2026. Annotation: "No portfolio rebalance as of Sep 2026" (Source: earnings_call_transcript.txt, 2026-09-14).
+
+Status: AMBER (geopolitical risk on 50% supply; rebalancing recommended but not yet executed).
+
+==== SOURCE RELIABILITY ====
+
+Data Sources & Confidence:
+- 10-Q Filing (Sep 2026): Regulatory filing, quarterly close — HIGH confidence
+- Earnings Call (Sep 2026): Management statement with Q&A — HIGH confidence  
+- D&B Report (Nov 2026): Third-party credit agency, real-time data — MEDIUM-HIGH confidence
+- Supplier Interview: Firsthand account, potential bias toward positive framing — MEDIUM confidence
+- Order Lead Times CSV: Transactional data, real-time — MEDIUM-HIGH confidence
+
+Timeout Handling: If D&B report unreachable at run time, briefing continues with available 
+sources. The debt ratio line is marked UNREACHABLE if the timeout occurs; reader knows the 
+data point failed to load, distinguishing it from "D&B reported no information."
+
+==== ANALYSIS & RECOMMENDATIONS ====
+
+Key Finding: Revenue growth (+12%) exceeds debt growth (+0.04 ratio points), suggesting 
+positive cash generation. However, geopolitical concentration in Japan (50% semiconductor 
+source) remains unmitigated. Recommend portfolio rebalancing in Q1 2027.
+
+Confidence: This analysis is grounded in the annotated conflicts and source dates above. 
+Preservation of conflicting metrics (not reconciliation to a single number) allows the reader 
+to draw their own conclusions about the true risk profile.

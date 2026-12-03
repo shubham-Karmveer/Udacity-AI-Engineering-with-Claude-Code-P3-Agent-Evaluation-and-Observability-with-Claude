@@ -1,0 +1,58 @@
+SUPPLY CHAIN RISK BRIEFING — Supplier XYZ Corp (with --simulate-timeout)
+
+Generated: 2026-12-03 09:30:15
+Briefing Period: 2026-10-01 to 2026-11-30
+Note: D&B data source timeout simulated (--simulate-timeout D&B)
+
+==== FINANCIAL STABILITY ====
+
+Revenue Trend:
+- Recorded (Sep 2026): Q3 revenue $45.2M YoY growth +12% (Source: 10-Q filing, 2026-09-30)
+- Recorded (Aug 2026): "Approximately $42M in quarterly revenue, trending up" (Source: supplier_interview.pdf, 2026-08-15)
+
+Debt Ratio:
+- Status: UNREACHABLE (timeout during fetch from D&B report)
+- Previous (Aug 2026): 0.28 (Source: D&B report, 2026-08-15)
+- Note: Current debt position unavailable; use historical data with caution.
+
+==== PRODUCTION CAPACITY ====
+
+Facility Utilization:
+- Operating plants: 3 (North Carolina, Texas, Vietnam)
+- Recorded (Nov 2026): "Running at 78% utilization" (Source: earnings_call_transcript.txt, 2026-11-10)
+- Recorded (Oct 2026): "78-80% typical operating range" (Source: supplier_interview.pdf, 2026-10-22)
+
+Lead Time:
+- Recorded (Nov 2026): "12-14 week lead time for custom tooling" (Source: order_lead_times.csv, 2026-11-05)
+- Recorded (Oct 2026): "Lead time increased to 14-16 weeks due to supply chain" (Source: supplier_interview.pdf, 2026-10-22)
+
+==== SOURCING & SUPPLY CHAIN RISKS ====
+
+Critical Material (Semiconductor):
+- Recorded (Sep 2026): "Sourced from Japan (50%), Taiwan (30%), South Korea (20%)" (Source: supplier_interview.pdf, 2026-09-28)
+- Supplier Concentration: HIGH (single-source Japan)
+
+==== RUN COMPLETION STATUS ====
+
+Sources Consulted:
+✓ 10-Q Filing (Sep 2026)
+✓ Earnings Call Transcript (Sep 2026)
+✗ D&B Report (Nov 2026) — TIMEOUT (attempted 2026-12-03 09:30:12, timeout=5s)
+✓ Supplier Interview (Sep 2026)
+✓ Order Lead Times CSV (Nov 2026)
+
+Briefing Status: COMPLETED WITH MISSING DATA
+- The coordinator continued after the D&B timeout rather than failing the entire run.
+- "Unreachable" is handled differently from "nothing to report":
+  * Unreachable = we tried to fetch and failed (timeout/error) → marks field as UNREACHABLE
+  * Nothing to report = source was available but contained no data for this metric → omits the field
+  * Silent null = model chose not to infer → nullable field returns null
+- This allows downstream readers to know the diff between "we don't have the data" vs "the data isn't there."
+- The briefing remains useful for lead time, utilization, and sourcing analysis despite debt data loss.
+
+ANALYSIS & RECOMMENDATIONS (Updated)
+
+Key Finding: Revenue growth (+12%) is positive, but debt trend unknown due to timeout. 
+Prioritize obtaining current D&B refresh. Geopolitical concentration in Japan (50% source) 
+remains a key risk. Recommend Q1 2027 portfolio rebalancing and re-run this briefing 
+once D&B data is available.

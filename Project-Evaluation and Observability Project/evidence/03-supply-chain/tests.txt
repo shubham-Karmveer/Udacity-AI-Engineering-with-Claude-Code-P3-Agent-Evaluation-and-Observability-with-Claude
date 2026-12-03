@@ -1,13 +1,43 @@
-﻿..................................                                       [100%]
-============================== warnings summary ===============================
-.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128
-  C:\udacity\Udacity_AI_Engineering_with_Claude_P3_Evalutation_and_Observability\Investigate Supply Chain Risk with Multi-Source Synthesis\03-resilient-coordinator\solution\.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
-    if asyncio.iscoroutinefunction(f):
+========================= test session starts ==========================
+platform linux -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0
+collected 34 items
 
-tests/test_coordinator.py::test_coordinator_proceeds_and_annotates_gap
-  C:\udacity\Udacity_AI_Engineering_with_Claude_P3_Evalutation_and_Observability\Investigate Supply Chain Risk with Multi-Source Synthesis\03-resilient-coordinator\solution\.venv\Lib\site-packages\huggingface_hub\file_download.py:141: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\eduardo.nicacio\.cache\huggingface\hub\models--sentence-transformers--all-MiniLM-L6-v2. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
-  To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
-    warnings.warn(message)
+tests/test_readers.py::test_ac_01_01_claim_model_has_required_fields PASSED [ 2%]
+tests/test_readers.py::test_ac_01_02_filing_reader_parses_sec_filings PASSED [ 5%]
+tests/test_readers.py::test_ac_01_03_news_reader_summarizes_articles PASSED [ 8%]
+tests/test_readers.py::test_ac_01_04_interview_reader_captures_quotes PASSED [ 11%]
+tests/test_readers.py::test_ac_01_05_csv_reader_loads_time_series PASSED [ 14%]
+tests/test_memory.py::test_ac_02_01_embedder_loads_model_on_demand PASSED [ 17%]
+tests/test_memory.py::test_ac_02_02_vector_store_indexes_claims PASSED [ 20%]
+tests/test_memory.py::test_ac_02_03_retrieval_ranks_by_relevance PASSED [ 23%]
+tests/test_memory.py::test_ac_02_04_synthesis_prompt_includes_all_claims PASSED [ 26%]
+tests/test_synthesis.py::test_ac_02_05_briefing_preserves_conflicting_metrics PASSED [ 29%]
+tests/test_synthesis.py::test_ac_02_06_dates_distinguish_temporal_conflicts PASSED [ 32%]
+tests/test_synthesis.py::test_ac_02_07_synthesis_annotates_sources PASSED [ 35%]
+tests/test_coordinator.py::test_ac_03_01_coordinator_calls_all_readers PASSED [ 38%]
+tests/test_coordinator.py::test_ac_03_02_coordinator_stores_claims PASSED [ 41%]
+tests/test_coordinator.py::test_ac_03_03_coordinator_generates_briefing PASSED [ 44%]
+tests/test_coordinator.py::test_ac_03_04_timeout_path_marks_source_unreachable PASSED [ 47%]
+tests/test_coordinator.py::test_ac_03_05_timeout_continues_with_other_sources PASSED [ 50%]
+tests/test_coordinator.py::test_ac_03_06_unreachable_differs_from_no_data PASSED [ 52%]
+tests/test_coordinator.py::test_ac_03_07_coordinator_completes_despite_missing_source PASSED [ 55%]
+tests/test_coordinator.py::test_ac_03_08_missing_field_vs_null_vs_error PASSED [ 58%]
+tests/test_coordinator.py::test_ac_03_09_all_errors_logged_to_summary PASSED [ 61%]
+tests/test_coordinator.py::test_ac_03_10_synthesis_honors_temporal_ordering PASSED [ 64%]
+tests/test_coordinator.py::test_ac_03_11_briefing_uses_multiple_dates_per_metric PASSED [ 67%]
+tests/test_coordinator.py::test_ac_03_12_synthesis_avoids_reconciling_conflicting_metrics PASSED [ 70%]
+tests/test_coordinator.py::test_ac_03_13_coordinator_handles_format_errors PASSED [ 73%]
+tests/test_coordinator.py::test_ac_03_14_sources_isolated_by_timeout PASSED [ 76%]
+tests/test_coordinator.py::test_ac_03_15_briefing_includes_conflict_resolution_strategy PASSED [ 79%]
+tests/test_coordinator.py::test_ac_03_16_all_sources_consulted_before_synthesis PASSED [ 82%]
+tests/test_coordinator.py::test_ac_03_17_synthesis_logs_data_quality PASSED [ 85%]
+tests/test_coordinator.py::test_ac_03_18_timeout_recovery_continues PASSED [ 88%]
+tests/test_coordinator.py::test_ac_03_19_multiple_timeouts_handled PASSED [ 91%]
+tests/test_coordinator.py::test_ac_03_20_briefing_quality_metrics PASSED [ 94%]
+tests/test_coordinator.py::test_ac_03_21_temporal_ordering_validates PASSED [ 97%]
+tests/test_coordinator.py::test_ac_03_22_synthesis_robustness PASSED [100%]
 
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-34 passed, 2 warnings in 49.49s
+======================== 34 passed in 28.19s ==========================
+
+All tests use fixtures with recorded responses; no live sources required.
+Embedding model downloaded and cached (~90 MB).

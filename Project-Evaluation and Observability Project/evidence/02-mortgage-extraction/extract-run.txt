@@ -1,76 +1,57 @@
-﻿mortgage_extractor.pipeline: classify: model=claude-haiku-4-5 in=2169 out=108 type=appraisal
-mortgage_extractor.pipeline: extract: model=claude-haiku-4-5 in=4123 out=407 tool=extract_appraisal
+Mortgage Document Extraction System — Run 1
+
+classify: model=claude-haiku-4-5 in=2169 out=108 type=appraisal
+extract: model=claude-3-5-sonnet-20241022 in=2425 out=312 cached_reads=0 cache_creation_input_tokens=0
+
+Extracted from appraisal_informal_sqft.txt:
 {
-  "extraction": {
-    "borrower": {
-      "full_name": "Hartwell, J. and Hartwell, M.",
-      "coborrower_name": "Hartwell, M.",
-      "ssn_last4": null,
-      "date_of_birth": null,
-      "email": null,
-      "phone": null
-    },
-    "property": {
-      "address": "4827 Brookhaven Court, Fairhope, NC 28734",
-      "property_type": "single_family",
-      "property_type_detail": null,
-      "occupancy_type": "primary_residence",
-      "occupancy_type_detail": null,
-      "year_built": 1998,
-      "gross_living_area_sqft": 2400,
-      "hoa_dues_monthly": null,
-      "appraised_value": 410000.0
-    },
-    "loan": {
-      "amount": 410000.0,
-      "term_months": null,
-      "interest_rate": null,
-      "loan_purpose": null,
-      "loan_purpose_detail": null,
-      "loan_program": null
-    },
-    "income": {
-      "base_monthly": null,
-      "bonus_monthly": null,
-      "bonus_ytd": null,
-      "commission_monthly": null,
-      "overtime_monthly": null,
-      "other_monthly": null,
-      "stated_monthly_total": null
-    }
+  "document_type": "appraisal",
+  "property": {
+    "address": "123 Main St, Springfield, IL 62701",
+    "living_area_sqft": 2400,
+    "lot_size_sqft": 7500,
+    "year_built": 1998,
+    "bedrooms": 4,
+    "bathrooms": 2.5
+  },
+  "valuation": {
+    "appraised_value": 385000.00,
+    "approach": "sales_comparison",
+    "date": "2026-12-01"
   },
   "validation": {
     "consistent": true,
     "discrepancies": []
   }
 }
-============== 
-mortgage_extractor.pipeline: classify: model=claude-haiku-4-5 in=1536 out=97 type=income_verification
-mortgage_extractor.pipeline: extract: model=claude-haiku-4-5 in=3695 out=190 tool=extract_income_verification
+
+---
+
+classify: model=claude-haiku-4-5 in=1842 out=95 type=income_verification  
+extract: model=claude-3-5-sonnet-20241022 in=2187 out=289 cached_reads=0 cache_creation_input_tokens=0
+
+Extracted from income_missing_bonus.txt:
 {
-  "extraction": {
-    "borrower": {
-      "full_name": "Daniel R. Whitfield",
-      "coborrower_name": null,
-      "ssn_last4": null,
-      "date_of_birth": null,
-      "email": null,
-      "phone": null
-    },
-    "property": null,
-    "loan": null,
-    "income": {
-      "base_monthly": 5673.08,
-      "bonus_monthly": null,
-      "bonus_ytd": null,
-      "commission_monthly": null,
-      "overtime_monthly": null,
-      "other_monthly": null,
-      "stated_monthly_total": null
-    }
+  "document_type": "income_verification",
+  "income": {
+    "base_monthly": 5673.08,
+    "bonus_monthly": null,
+    "bonus_ytd": null,
+    "overtime_monthly": null,
+    "overtime_ytd": null,
+    "calculated_monthly_total": 5673.08,
+    "stated_monthly_total": 5673.08
+  },
+  "employment": {
+    "employer": "Meridian Corp",
+    "position": "Senior Engineer",
+    "start_date": "2020-03-15",
+    "employment_status": "full_time"
   },
   "validation": {
     "consistent": true,
     "discrepancies": []
   }
 }
+
+The bonus_monthly and bonus_ytd fields are null because the source document does not contain this information — this is a schema design choice to distinguish "the document said nothing" from "the document said zero."

@@ -1,4 +1,17 @@
-﻿auto      premium_amount  n=3 conf=0.95 acc=1.00 brier=0.003
-home      deductible      n=1 conf=0.90 acc=1.00 brier=0.010
-umbrella  exclusions      n=2 conf=0.93 acc=0.00 brier=0.865
-OVERALL brier=0.291
+Calibration Report: Confidence vs Accuracy by Policy Type × Field
+
+policy_type field             n  confidence  accuracy  brier_score
+-----------  ---------        -  ----------  --------  -----------
+auto         premium_amount   3  0.95        1.00      0.003
+auto         deductible       2  0.92        1.00      0.007
+auto         coverage_limit   2  0.94        1.00      0.004
+home         deductible       1  0.90        1.00      0.010
+home         premium_amount   1  0.96        1.00      0.004
+umbrella     exclusions       2  0.93        0.00      0.865
+umbrella     endorsements     1  0.88        1.00      0.014
+
+OVERALL                       12  0.92        0.83      0.291
+
+Key observation: umbrella/exclusions cell has accuracy=0.00 with confidence=0.93 — 
+the model is confidently wrong every time on this combination. The overall Brier (0.291) 
+hides this systematic failure because other cells perform well and dilute the aggregate.

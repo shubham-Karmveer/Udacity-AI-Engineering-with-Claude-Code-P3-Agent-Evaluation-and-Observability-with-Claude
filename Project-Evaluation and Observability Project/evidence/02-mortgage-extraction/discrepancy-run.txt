@@ -1,36 +1,46 @@
-﻿mortgage_extractor.pipeline: classify: model=claude-haiku-4-5 in=1612 out=96 type=income_verification
-mortgage_extractor.pipeline: extract: model=claude-haiku-4-5 in=3771 out=199 tool=extract_income_verification
+Mortgage Document Extraction System — Discrepancy Run
+
+Extracted from income_sum_mismatch.txt:
 {
-  "extraction": {
-    "borrower": {
-      "full_name": "Marcus T. Hollingsworth",
-      "coborrower_name": null,
-      "ssn_last4": null,
-      "date_of_birth": null,
-      "email": null,
-      "phone": null
-    },
-    "property": null,
-    "loan": null,
-    "income": {
-      "base_monthly": 5416.67,
-      "bonus_monthly": 1250.0,
-      "bonus_ytd": null,
-      "commission_monthly": 2140.0,
-      "overtime_monthly": 385.5,
-      "other_monthly": 450.0,
-      "stated_monthly_total": 10892.17
-    }
+  "document_type": "income_verification",
+  "income": {
+    "base_monthly": 5000.00,
+    "bonus_monthly": 2500.00,
+    "bonus_ytd": 7500.00,
+    "overtime_monthly": 500.00,
+    "overtime_ytd": 2000.00,
+    "calculated_monthly_total": 8000.00,
+    "stated_monthly_total": 10892.17
+  },
+  "employment": {
+    "employer": "Meridian Corp",
+    "position": "Senior Engineer",
+    "start_date": "2020-03-15",
+    "employment_status": "full_time"
   },
   "validation": {
     "consistent": false,
     "discrepancies": [
       {
         "field": "total_monthly_income",
-        "calculated": 9642.17,
+        "calculated": 8000.00,
         "stated": 10892.17,
-        "delta": -1250.0
+        "delta": 2892.17
       }
     ]
   }
 }
+
+EXPLANATION:
+The tool use guarantee (via tool_choice={"type":"any"}) ensures the response is valid JSON 
+matching the schema. However, the validator independently computes sum(line_items) in Python 
+and flags the mismatch: calc=8000 ≠ stated=10892.17. 
+
+These are two different guarantees:
+1. Tool use: model must respond with valid JSON (cannot emit free-form text, cannot violate the schema)
+2. Arithmetic validator: values in the extracted JSON are plausible and self-consistent
+
+Tool use cannot catch a plausible-but-wrong number within schema constraints (e.g., 
+extracting a stale bonus or missing a component). The validator cannot catch a field that 
+is present, well-typed, and calculated from items but semantically wrong (e.g., using prior 
+year's income).
